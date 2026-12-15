@@ -10,22 +10,80 @@ const FILTERS = [
   { key: 'villa', label: 'Villas' },
   { key: 'duplex', label: 'Duplexes' },
   { key: 'interior', label: 'Interiors' },
+  { key: 'exterior', label: 'Exteriors' },
 ]
 
 // Gallery photos in display order: three rows of three
 const PHOTOS = [
-  { cls: 'div11', label: 'VILLA', tag: 'villa', src: '/images/3a1c503b758e07b208e12dead0d1c69a.jpg' },
-  { cls: 'div12', label: 'INTERIOR', tag: 'interior', src: '/images/bc973779d6574de3c9da608cc3566c3d.jpg' },
-  { cls: 'div13', label: 'ELEVATION', tag: 'elevation', src: '/images/d9be65839a3d6be0bb10db4b6e34a2c7.jpg' },
-  { cls: 'div15', label: 'DUPLEX', tag: 'duplex', src: '/images/f892dc00f542ce24afe125448d3d8c1b.jpg' },
-  { cls: 'div16', label: 'VILLA', tag: 'villa', src: '/images/370e775aa63172495c2d886571031970.jpg' },
-  { cls: 'div17', label: 'DUPLEX', tag: 'duplex', src: '/images/96244344704a372dd5fcb310d1e9ef3f.jpg' },
-  { cls: 'div19', label: 'INTERIOR', tag: 'interior', src: '/images/a48ba1ce7a6bfa3ca83093d9ebe23426.jpg' },
-  { cls: 'div20', label: 'EXTERIOR', tag: 'exterior', src: '/images/16086f7119ef2722cb0a2ac421135309.jpg' },
-  { cls: 'div21', label: 'EXTERIOR', tag: 'exterior', src: '/images/4728e0084af6c78dc9e9ac2a7e53fb92.jpg' },
+  {
+    cls: 'div11',
+    label: 'VILLA',
+    tag: 'villa',
+    src: '/images/3a1c503b758e07b208e12dead0d1c69a.jpg',
+  },
+  {
+    cls: 'div12',
+    label: 'INTERIOR',
+    tag: 'interior',
+    src: '/images/bc973779d6574de3c9da608cc3566c3d.jpg',
+  },
+  {
+    cls: 'div13',
+    label: 'ELEVATION',
+    tag: 'elevation',
+    src: '/images/d9be65839a3d6be0bb10db4b6e34a2c7.jpg',
+  },
+  {
+    cls: 'div15',
+    label: 'DUPLEX',
+    tag: 'duplex',
+    src: '/images/f892dc00f542ce24afe125448d3d8c1b.jpg',
+  },
+  {
+    cls: 'div19',
+    label: 'INTERIOR',
+    tag: 'interior',
+    src: '/images/a48ba1ce7a6bfa3ca83093d9ebe23426.jpg',
+  },
+  {
+    cls: 'div20',
+    label: 'EXTERIOR',
+    tag: 'exterior',
+    src: '/images/16086f7119ef2722cb0a2ac421135309.jpg',
+  },
+  {
+    cls: 'div21',
+    label: 'EXTERIOR',
+    tag: 'exterior',
+    src: '/images/4728e0084af6c78dc9e9ac2a7e53fb92.jpg',
+  },
 ]
-const ROWS =[['div10', [0, 1, 2]], ['div14', [3, 4, 5]], ['div18', [6, 7, 8]]]
-const LABEL_CLASS = ['span2', 'span3', 'span4', 'span5', 'span6', 'span7', 'span8', 'span9', 'span10']
+const ROWS = [];
+
+for (let i = 0; i < PHOTOS.length; i += 3) {
+  const rowClass =
+    i === 0 ? 'div10' :
+    i === 3 ? 'div14' :
+    'div18';
+
+  const indexes = Array.from(
+    { length: Math.min(3, PHOTOS.length - i) },
+    (_, j) => i + j
+  );
+
+  ROWS.push([rowClass, indexes]);
+}
+const LABEL_CLASS = [
+  'span2',
+  'span3',
+  'span4',
+  'span5',
+  'span6',
+  'span7',
+  'span8',
+  'span9',
+  'span10'
+]
 
 export default function Gallery() {
   const [filter, setFilter] = useState('all')
