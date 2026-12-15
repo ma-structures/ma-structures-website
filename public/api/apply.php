@@ -1,6 +1,6 @@
 <?php
 // Hostinger (PHP) version of the careers endpoint: emails a job application through Resend.
-// The Resend key lives in ma-config.php one folder above public_html (upload it by hand, never commit it).
+// The Resend key lives in ma-config.php in public_html (blocked from the web by .htaccess). Never commit it.
 // .htaccess maps /api/apply to this file, so the Careers page needs no change.
 
 header('Content-Type: application/json');
@@ -16,11 +16,20 @@ function esc($s) { return htmlspecialchars((string)$s, ENT_QUOTES, 'UTF-8'); }
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') reply(405, ['ok' => false, 'error' => 'Method not allowed']);
 
-// Secret settings: prefer ma-config.php in the folder ABOVE public_html (never web-reachable,
-// never touched by Git deploy); fall back to api/config.php next to this file.
+// Secret settings live in ma-config.php (in public_html or a folder above it; .htaccess blocks it
+// from the web). Use the first copy that actually contains a key; skip empty or broken copies.
 $config = [];
-foreach ([dirname(__DIR__, 2) . '/ma-config.php', dirname(__DIR__, 3) . '/ma-config.php', dirname(__DIR__, 4) . '/ma-config.php', dirname(__DIR__) . '/ma-config.php', __DIR__ . '/config.php'] as $cfgFile) {
-  if (@is_file($cfgFile)) { $config = require $cfgFile; break; }
+$cfgCandidates = [
+  dirname(__DIR__) . '/ma-config.php',
+  dirname(__DIR__, 2) . '/ma-config.php',
+  dirname(__DIR__, 3) . '/ma-config.php',
+  dirname(__DIR__, 4) . '/ma-config.php',
+  __DIR__ . '/config.php',
+];
+foreach ($cfgCandidates as $cfgFile) {
+  if (!@is_readable($cfgFile)) continue;
+  $c = @include $cfgFile;
+  if (is_array($c) && !empty($c['RESEND_API_KEY'])) { $config = $c; break; }
 }
 $key  = $config['RESEND_API_KEY'] ?? getenv('RESEND_API_KEY');
 $to   = $config['CAREERS_TO_EMAIL'] ?? 'mastructures2019@gmail.com';
