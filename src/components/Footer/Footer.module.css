@@ -1,0 +1,229 @@
+.footer {
+  background: #141414;
+  color: rgba(255, 255, 255, .78);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 64px 80px 48px;
+  box-sizing: border-box;
+}
+
+.top {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 0.8fr 1.2fr;
+  gap: 48px;
+}
+
+/* Brand column */
+.footer .logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: #fff;
+}
+.logoImg {
+  display: block;
+  height: 64px;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  object-position: left center;
+}
+.about {
+  margin: 22px 0 28px;
+  max-width: 360px;
+}
+.stats {
+  display: flex;
+  gap: 40px;
+}
+.stats div {
+  display: flex;
+  flex-direction: column;
+}
+.stats strong {
+  color: var(--brass);
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.stats span {
+  font-size: 13px;
+  color: rgba(255, 255, 255, .65);
+}
+
+/* Link columns */
+.heading {
+  display: inline-block;
+  margin: 0 0 24px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--brass);
+  color: #fff;
+  font-size: 17px;
+  font-weight: 700;
+}
+.col .heading {
+  margin-top: 6px;
+}
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.list a {
+  color: inherit;
+  transition: color .2s;
+}
+.footer .list a:hover,
+.footer .contactList a:hover {
+  color: var(--brass);
+}
+.areas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 24px;
+  row-gap: 12px;
+}
+.footer .more {
+  display: inline-block;
+  margin-top: 22px;
+  color: var(--brass);
+  font-weight: 600;
+}
+.footer .more:hover {
+  text-decoration: underline;
+}
+
+/* Get in touch */
+.contact {
+  margin-top: 56px;
+}
+.contactList {
+  list-style: none;
+  margin: 0 0 28px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.contactList li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.contactList svg {
+  color: var(--brass);
+  flex-shrink: 0;
+}
+.contactList a {
+  color: inherit;
+  overflow-wrap: anywhere;
+  transition: color .2s;
+}
+.socials {
+  display: flex;
+  gap: 12px;
+}
+.footer .socials a {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, .18);
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background .2s, border-color .2s;
+}
+.footer .socials a:hover {
+  background: var(--brass);
+  border-color: var(--brass);
+}
+
+/* Bottom bar */
+.bottom {
+  border-top: 1px solid rgba(255, 255, 255, .1);
+  background: #0E0E0E;
+}
+.bottomInner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 22px 80px;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 14px;
+  color: rgba(255, 255, 255, .55);
+}
+
+/* Floating WhatsApp button */
+.waFloat {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 400; /* below the photo lightbox and video player (500) */
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.waLabel {
+  background: #fff;
+  color: #0A0A0A;
+  font-weight: 600;
+  font-size: 15px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, .18);
+}
+.waIcon {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: #25D366;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 24px rgba(37, 211, 102, .4);
+  transition: transform .2s;
+}
+.waIcon svg {
+  width: 30px;
+  height: 30px;
+}
+.waFloat:hover .waIcon {
+  transform: scale(1.06);
+}
+
+/* Tablet */
+@media (max-width: 1024px) {
+  .inner { padding: 56px 40px 40px; }
+  .bottomInner { padding: 20px 40px; }
+  .top { grid-template-columns: 1fr 1fr; gap: 40px; }
+}
+
+/* Phone */
+@media (max-width: 640px) {
+  .inner { padding: 48px 20px 32px; }
+  .bottomInner {
+    padding: 18px 20px 96px; /* room for the floating WhatsApp button */
+    flex-direction: column;
+    gap: 4px;
+  }
+  .top { grid-template-columns: 1fr; gap: 36px; }
+  .contact { margin-top: 40px; }
+  .waFloat { right: 16px; bottom: 16px; }
+  .waLabel { display: none; }
+  .waIcon { width: 54px; height: 54px; }
+}
+
+/* Get in touch now sits under the logo */
+.brand .contact { margin-top: 28px; }

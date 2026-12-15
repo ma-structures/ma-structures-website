@@ -1,0 +1,25 @@
+/* Brand tokens shared by every page */
+:root {
+  --ink: #0A0A0A;
+  --cream: #FFFFFF;
+  --brass: #FF7A00;
+  --gold: #A63D00;
+  --accent: #E0A569;
+  --stone: #6B7280;
+  --panel: #F4F5F7;
+  --hero: #0A0A0A;
+  --card: #FFFFFF;
+  --line: rgba(10, 10, 10, .12);
+}
+
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: Poppins, sans-serif;
+  background: var(--cream);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+input, button, textarea, select { font-family: inherit; }
+a { text-decoration: none; }
+

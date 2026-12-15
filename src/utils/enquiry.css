@@ -1,0 +1,12 @@
+.enq-pop{position:absolute;left:12px;right:12px;bottom:12px;z-index:5;display:flex;align-items:center;gap:12px;padding:14px 40px 14px 14px;background:#fff;border-radius:12px;
+  box-shadow:0 18px 40px rgba(5,12,24,.22),0 0 0 1px rgba(17,24,39,.06);font-family:Poppins,sans-serif;text-align:left;
+  opacity:0;transform:translateY(24px) scale(.97);transition:opacity .35s ease,transform .45s cubic-bezier(.2,.8,.2,1)}
+.enq-pop.is-in{opacity:1;transform:none}
+.enq-pop__icon{flex:0 0 36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#16a34a;color:#fff;font-size:18px;font-weight:700}
+.enq-pop--err .enq-pop__icon{background:#dc2626}
+.enq-pop__txt{display:flex;flex-direction:column;gap:2px;line-height:1.35}
+.enq-pop__txt strong{font-size:15px;font-weight:600;color:#111}
+.enq-pop__txt span{font-size:13px;color:#4b5563}
+.enq-pop__x{position:absolute;top:6px;right:8px;width:28px;height:28px;border:0;background:none;color:#9ca3af;font-size:20px;line-height:1;cursor:pointer;border-radius:6px}
+.enq-pop__x:hover{color:#111;background:#f3f4f6}
+@media (prefers-reduced-motion:reduce){.enq-pop{transition:none}}

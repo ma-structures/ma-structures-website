@@ -1,0 +1,296 @@
+/* Scroll-driven parallax hero. Every layer reads the stage's custom properties:
+   --b0 world settles, --t type leaves, --g gate rises / camera push, --o gate parts,
+   --c courtyard in, --d courtyard defocus, --capA / --capB captions, --mx / --my pointer (-1..1). */
+
+.track {
+  position: relative;
+  height: calc(var(--track, 4100px) + 100vh);
+  height: calc(var(--track, 4100px) + 100svh);
+  background: #0a0a0a;
+}
+
+.stage {
+  --b0: 0; --t: 0; --g: 0; --o: 0; --go: 0; --c: 0; --d: 0; --capA: 0; --capB: 0; --mx: 0; --my: 0;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+  background: #0a0a0a;
+}
+
+/* Plates are slices of one photo, so they share a frame: the photo's aspect ratio,
+   sized to cover the stage and anchored to its bottom edge. Wider plates carry
+   mirrored margins so they can shrink without exposing their edges. */
+.stage { --F: max(100vw, 177.78vh); --shift: 0px; }
+.plate {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  line-height: 0;
+  transform-origin: 50% 100%;
+  pointer-events: none;
+}
+.plate img { display: block; width: 100%; height: auto; }
+
+/* z0: sky (mountains removed) */
+.sky {
+  z-index: 0;
+  width: var(--F);
+  transform: translate3d(calc(-50% - var(--shift) + var(--mx) * -6px), calc(var(--my) * -4px), 0) scale(1.05);
+}
+
+/* z1: distant mountains — far away, so they pull back only slightly */
+.ridge {
+  z-index: 1;
+  width: calc(var(--F) * 1.2);
+  transform:
+    translate3d(calc(-50% - var(--shift) + var(--mx) * -10px), calc(var(--b0) * 54px + var(--my) * -6px), 0)
+    scale(calc(1 - var(--b0) * .08 + var(--g) * .25));
+  opacity: calc(.86 + var(--b0) * .14);
+  filter: blur(calc(var(--g) * 3px));
+}
+
+/* z2: mid-ground palms and fields; one uniform scale anchored to the bottom edge */
+.hills {
+  z-index: 2;
+  width: calc(var(--F) * 1.44);
+  transform:
+    translate3d(calc(-50% - var(--shift) + var(--mx) * -18px), 0, 0)
+    scale(calc(1 - var(--b0) * .30 + var(--g) * .6));
+  filter: blur(calc(var(--g) * 4px));
+}
+
+/* z3: the house with its wall, drive and road, flush to the bottom edge */
+.house {
+  z-index: 3;
+  width: var(--F);
+  transform:
+    translate3d(calc(-50% - var(--shift) + var(--mx) * -26px), 0, 0)
+    scale(calc(1 + var(--b0) * .15 + var(--g) * .45));
+  /* stays solid: the interior fades in over it, like stepping through the door */
+  filter: blur(calc(var(--c) * 3px));
+}
+
+/* z5: courtyard (real project photo) */
+.court {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  opacity: var(--c);
+  transform:
+    translate3d(calc(var(--mx) * -12px), calc(var(--my) * -8px), 0)
+    scale(calc(1.19 - var(--c) * .16 + var(--d) * .06));
+  filter: blur(calc(var(--d) * 11px)) brightness(calc(1 - var(--d) * .38));
+}
+.courtImg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at 50% 50%,
+    rgba(10, 10, 10, 0) calc(72% - var(--d) * 42%),
+    rgba(10, 10, 10, .9) calc(115% - var(--d) * 40%)
+  );
+  opacity: calc(.3 + var(--d) * .7);
+}
+
+/* nav stays pinned across the whole hero */
+.navWrap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 20;
+}
+
+/* title: holds through beat 0, leaves in beat 1 */
+.titleWrap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 36%;
+  z-index: 10;
+  text-align: center;
+  pointer-events: none;
+  transform: translate3d(0, calc(-50% - var(--t) * 230px), 0);
+  opacity: calc(1 - var(--t));
+}
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: .3em;
+  text-transform: uppercase;
+  color: var(--accent);
+  text-shadow: 0 2px 10px rgba(5, 12, 24, .8);
+}
+.sep {
+  display: inline-block;
+  width: 1px;
+  height: 12px;
+  margin: 0 12px;
+  background: currentColor;
+  opacity: .6;
+}
+.stage .title {
+  margin: .25em 0 0;
+  font-size: clamp(2.6rem, 6.4vw, 7.5rem);
+  font-weight: 200;
+  line-height: 1.05;
+  text-transform: uppercase;
+  color: #f6f1e9;
+  letter-spacing: calc(.16em + var(--t) * .05em);
+  /* letter-spacing adds space after the last letter; pad the left to stay centred */
+  padding-left: calc(.16em + var(--t) * .05em);
+  text-shadow: 0 6px 30px rgba(5, 12, 24, .55), 0 1px 3px rgba(5, 12, 24, .5);
+}
+
+/* lede: low, centred, over a soft radial so it reads over the house */
+.lede {
+  position: absolute;
+  left: 50%;
+  bottom: 6vh;
+  width: min(680px, 88vw);
+  z-index: 10;
+  text-align: center;
+  transform: translate3d(-50%, calc(var(--t) * 80px), 0);
+  opacity: calc(1 - var(--t));
+}
+.lede::before {
+  content: "";
+  position: absolute;
+  inset: -80px -140px -60px;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 55%, rgba(10, 12, 16, .78) 0%, rgba(10, 12, 16, .5) 42%, rgba(10, 12, 16, 0) 72%);
+}
+.stage[data-type-gone] .lede { visibility: hidden; }
+.stage .ledeHead {
+  margin: 0;
+  font-size: clamp(20px, 2.1vw, 30px);
+  font-weight: 500;
+  line-height: 1.25;
+  color: #fff;
+}
+.stage .ledeText {
+  margin: 12px auto 22px;
+  max-width: 560px;
+  font-size: 16px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, .86);
+}
+.actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.scrollCue {
+  position: absolute;
+  left: 40px;
+  bottom: 6vh;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  letter-spacing: .24em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, .7);
+  writing-mode: vertical-rl;
+  opacity: calc(1 - var(--t));
+  pointer-events: none;
+}
+.scrollCue span {
+  width: 1px;
+  height: 46px;
+  background: linear-gradient(rgba(255, 255, 255, .8), rgba(255, 255, 255, 0));
+  animation: cue 2s ease-in-out infinite;
+}
+@keyframes cue {
+  0% { transform: scaleY(0); transform-origin: 0 0; }
+  50% { transform: scaleY(1); transform-origin: 0 0; }
+  51% { transform: scaleY(1); transform-origin: 0 100%; }
+  100% { transform: scaleY(0); transform-origin: 0 100%; }
+}
+
+/* caption panels: A over the gate rising, B over the defocused courtyard */
+.caption {
+  position: absolute;
+  z-index: 8;
+  pointer-events: none;
+  color: #fff;
+}
+.capKicker {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.stage .capText {
+  margin: 10px 0 0;
+  font-size: 18px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, .92);
+}
+.capA {
+  left: 6vw;
+  bottom: 12vh;
+  max-width: 380px;
+  padding: 22px 24px;
+  background: rgba(12, 14, 18, .6);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border-left: 2px solid var(--brass);
+  opacity: var(--capA);
+  transform: translate3d(0, calc((1 - var(--capA)) * 18px), 0);
+}
+.capB {
+  left: 50%;
+  top: 50%;
+  width: min(620px, 86vw);
+  text-align: center;
+  opacity: var(--capB);
+  transform: translate3d(-50%, calc(-50% + (1 - var(--capB)) * 22px), 0);
+}
+.stage .capB .capText {
+  font-size: clamp(22px, 2.6vw, 34px);
+  font-weight: 300;
+  line-height: 1.35;
+}
+
+@media (max-width: 860px) {
+  /* portrait: slide the shared frame so the house is in view */
+  .stage { --shift: calc(var(--F) * .19); }
+  .titleWrap { top: 30%; }
+  .eyebrow { font-size: 11px; letter-spacing: .22em; }
+  .stage .title {
+    font-size: 9.2vw !important;
+    letter-spacing: calc(.08em + var(--t) * .05em);
+    padding-left: calc(.08em + var(--t) * .05em);
+    line-height: 1.1 !important;
+  }
+  .lede { bottom: 4vh; }
+  .lede::before { inset: -60px -40px -40px; }
+  .stage .ledeHead { font-size: 20px !important; }
+  /* keep the house visible on phones: heading + buttons only */
+  .stage .ledeText { display: none; }
+  .stage .ledeHead { margin-bottom: 16px; }
+  .stage .actions > * { width: auto !important; padding: 12px 20px !important; font-size: 14px !important; }
+  .scrollCue { display: none; }
+  .capA { left: 7vw; right: 7vw; max-width: none; bottom: 8vh; }
+  .stage .capText { font-size: 15.5px !important; }
+  .stage .capB .capText { font-size: 22px !important; }
+}

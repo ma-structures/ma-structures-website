@@ -1,0 +1,115 @@
+/* Full-screen intro layer. Sits just under the Home loader (z-index 200),
+   so the loader fades out to reveal it. */
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 190;
+  overflow: hidden;
+  background: #0f1c2e;
+  transition: opacity var(--fade, 900ms) ease, visibility 0s linear var(--fade, 900ms);
+}
+.leaving {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.sky {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 55% 38% at 60% 66%, rgba(255, 196, 128, .5), rgba(255, 196, 128, 0) 70%),
+    linear-gradient(180deg, #0f1c2e 0%, #22385a 36%, #6c6c86 60%, #d39866 80%, #f1c38c 100%);
+}
+
+.ridge {
+  position: absolute;
+  left: 50%;
+  bottom: 34%;
+  width: 110%;
+  line-height: 0;
+  transform: translate3d(-50%, 40px, 0) scale(.94);
+  transform-origin: 50% 100%;
+  opacity: .72;
+  mix-blend-mode: screen;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 50%, #000 72%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 50%, #000 72%, transparent 100%);
+}
+.hills {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 161%;
+  line-height: 0;
+  transform: translate3d(-50%, 0, 0) scale(.75);
+  transform-origin: 50% 100%;
+}
+.ridge svg, .hills svg { display: block; width: 100%; height: auto; }
+
+.house {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: min(100vw, 150vh);
+  transform: translateX(-50%);
+  line-height: 0;
+}
+
+.copy {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 11vh;
+  text-align: center;
+  color: #fff;
+  animation: copyIn 1.2s ease 2.6s both;
+}
+.kicker {
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: .3em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.line {
+  margin: 12px 0 0;
+  font-size: clamp(22px, 2.6vw, 36px);
+  font-weight: 300;
+  letter-spacing: .02em;
+  text-shadow: 0 4px 24px rgba(5, 12, 24, .5);
+}
+@keyframes copyIn {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+
+.skip {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 28px;
+  width: max-content;
+  margin: 0 auto;
+  padding: 10px 20px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, .45);
+  background: rgba(10, 12, 16, .35);
+  color: #fff;
+  font-size: 13px;
+  letter-spacing: .08em;
+  cursor: pointer;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  animation: copyIn .8s ease 2.6s both;
+}
+.skip:hover { background: rgba(10, 12, 16, .6); }
+.skip:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+@media (max-width: 860px) {
+  .ridge { width: 220%; }
+  .hills { width: 300%; }
+  .house { width: 100vw; }
+  .copy { top: 14vh; padding: 0 24px; }
+  .kicker { font-size: 11px; letter-spacing: .22em; }
+  .skip { bottom: 18px; }
+}

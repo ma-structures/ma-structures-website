@@ -1,0 +1,52 @@
+/* Text generate: words resolve from blur */
+.mx-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.mx-row{display:block}
+.mx-word{display:inline-block;opacity:0;filter:blur(10px);transform:translateY(.25em);transition:opacity .7s cubic-bezier(.2,.7,.1,1),filter .7s cubic-bezier(.2,.7,.1,1),transform .7s cubic-bezier(.2,.7,.1,1);transition-delay:var(--d,0ms);white-space:pre}
+.mx-words.is-in .mx-word{opacity:1;filter:none;transform:none}
+
+/* number ticker keeps its width steady while counting */
+.mx-count{font-variant-numeric:tabular-nums}
+
+/* staggered scroll reveal */
+.mx-reveal{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.1,1),transform .8s cubic-bezier(.2,.7,.1,1);transition-delay:calc(var(--mx-i,0) * 90ms)}
+.mx-reveal.is-in{opacity:1;transform:none}
+
+/* card spotlight + tilt */
+.mx-spot{position:relative;overflow:hidden;isolation:isolate;transform-style:preserve-3d}
+.mx-spot.mx-spot.is-in,.mx-spot.mx-spot:not(.mx-reveal){transform:perspective(900px) rotateX(var(--mx-rx,0deg)) rotateY(var(--mx-ry,0deg));transition:transform .25s ease-out,box-shadow .35s ease,opacity .8s cubic-bezier(.2,.7,.1,1)}
+.mx-spot.mx-spot.is-in:hover,.mx-spot.mx-spot:not(.mx-reveal):hover{transform:perspective(900px) translateY(-6px) rotateX(var(--mx-rx,0deg)) rotateY(var(--mx-ry,0deg))}
+.mx-spot::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity .35s ease;
+  background:radial-gradient(420px circle at var(--mx-x,50%) var(--mx-y,50%),rgba(224,165,105,.28),transparent 45%)}
+.mx-spot::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .35s ease;padding:1px;
+  background:radial-gradient(260px circle at var(--mx-x,50%) var(--mx-y,50%),rgba(255,122,0,.9),transparent 60%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.mx-spot:hover::before,.mx-spot:hover::after{opacity:1}
+
+/* blueprint grid that slowly drifts behind a section */
+.mx-blueprint{position:relative;isolation:isolate}
+.mx-blueprint::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.5;
+  background-image:linear-gradient(rgba(255,255,255,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.09) 1px,transparent 1px),
+    linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);
+  background-size:120px 120px,120px 120px,24px 24px,24px 24px;
+  -webkit-mask-image:radial-gradient(ellipse 80% 70% at 50% 40%,#000 30%,transparent 80%);mask-image:radial-gradient(ellipse 80% 70% at 50% 40%,#000 30%,transparent 80%);
+  animation:mx-drift 28s linear infinite}
+.mx-blueprint>*{position:relative;z-index:1}
+@keyframes mx-drift{to{background-position:120px 120px,120px 120px,24px 24px,24px 24px}}
+
+/* focus cards: hovering one photo softens the rest */
+.mx-focus>*{transition:filter .4s ease,opacity .4s ease,transform .4s ease}
+@media (hover:hover){
+  .mx-focus:hover>*:not(:hover){filter:blur(3px) saturate(.7);opacity:.55}
+  .mx-focus>*:hover{transform:scale(1.03)}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .mx-word{opacity:1;filter:none;transform:none;transition:none}
+  .mx-reveal{opacity:1;transform:none;transition:none}
+  .mx-spot{transform:none !important}
+  .mx-blueprint::before{animation:none}
+  .mx-focus>*{transition:none}
+}
+
+/* No orange glow/edge on hover anywhere (cards still lift) */
+.mx-spot::before,.mx-spot::after{display:none !important}
