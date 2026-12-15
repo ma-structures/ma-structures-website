@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import styles from './style.module.css'
 import Footer from '../../components/Footer/Footer'
 import { RevealText, useScrollReveal, useSpotlight } from '../../components/Motion/Motion'
+import MobileMenu from "../../components/MobileMenu/MobileMenu"
 
 const STAT_TARGETS = [2019, 15, 50, 8]
 
@@ -79,11 +80,12 @@ export default function About() {
     <div className={styles.page} ref={rootRef}>
       <div className={styles.div1}>
         <section className={styles.section1}>
-          <nav className={`${styles.nav} ${styles.ahNav}`}>
+          <nav className={`mx-nav ${styles.nav} ${styles.ahNav}`}>
             <Link className={`${styles.logo} ${styles.div2}`} to="/"><img className={styles.logoImg} src="/logo/ma-structures-logo-horizontal-tight.svg" alt="MA Structures — Design · Build · Interiors" width="349" height="64" /></Link>
-            <div className={styles.div3}>
+            <div className={`mx-navlinks ${styles.div3}`}>
               <Link className={styles.a1} to="/about">About Us</Link><Link to="/gallery">Gallery</Link><Link to="/careers">Careers</Link><Link to="/contact">Contact</Link>{' '}<button className={`${styles.btnOutline} ${styles.button1}`} onClick={() => navigate('/contact')}>Get a Free Quote</button>
               </div>
+              <MobileMenu tone="dark" />
             </nav>
           <div className={styles.div4}>
             <div className={styles.div5}>

@@ -6,6 +6,7 @@ import { sendEstimate, WHATSAPP_NUMBER } from '../../utils/enquiry'
 import FoldText from '../../components/FoldText/FoldText'
 import { RevealText, CountUp, useScrollReveal, useSpotlight } from '../../components/Motion/Motion'
 import Loader3D from '../../components/Loader3D/Loader3D'
+import MobileMenu from "../../components/MobileMenu/MobileMenu"
 
 const PROJECT_VIDEOS = [
   { id: 'M16yGBdqIh0', title: 'Full villa tour', place: 'Theni', thumb: '/images/e192f58a9a09c7219a326778aff94e51.jpg' },
@@ -227,11 +228,12 @@ export default function Home() {
           <div className={styles.heroSlide}><div className={styles.div5}></div></div>
           <div className={styles.heroScrim}></div>
           <div className={styles.heroDots}><span></span><span></span><span></span><span></span></div>
-          <nav className={`${styles.nav} ${styles.nav1}`}>
+          <nav className={`mx-nav ${styles.nav} ${styles.nav1}`}>
             <Link className={`${styles.logo} ${styles.div6}`} to="/"><img className={styles.logoImg} src="/logo/ma-structures-logo-horizontal-light-tight.svg" alt="MA Structures — Design · Build · Interiors" width="349" height="64" /></Link>
-            <div className={styles.div7}>
+            <div className={`mx-navlinks ${styles.div7}`}>
               <Link className={styles.a1} to="/about">About Us</Link><Link className={styles.a2} to="/gallery">Gallery</Link><Link className={styles.a3} to="/careers">Careers</Link><a className={styles.a4} href="#contact">Contact</a>{' '}<button className={`${styles.btnPrimary} ${styles.button1}`} onClick={scrollToContact}>Get a Free Quote</button>
               </div>
+              <MobileMenu tone="light" />
             </nav>
           <div className={styles.div8}>
             <div className={styles.div9}>

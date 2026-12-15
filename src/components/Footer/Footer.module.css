@@ -227,3 +227,10 @@
 
 /* Get in touch now sits under the logo */
 .brand .contact { margin-top: 28px; }
+
+/* Phone: shorter footer — Services + Company side by side, brand and areas full width */
+@media (max-width: 640px) {
+  .top { grid-template-columns: 1fr 1fr; gap: 36px 18px; }
+  .brand, .top > :last-child { grid-column: 1 / -1; }
+  .col .list a { font-size: 14px; line-height: 1.35; }
+}
