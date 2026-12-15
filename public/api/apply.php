@@ -1,6 +1,6 @@
 <?php
 // Hostinger (PHP) version of the careers endpoint: emails a job application through Resend.
-// The Resend key lives in config.php next to this file. config.php is NOT in git: upload it by hand.
+// The Resend key lives in ma-config.php one folder above public_html (upload it by hand, never commit it).
 // .htaccess maps /api/apply to this file, so the Careers page needs no change.
 
 header('Content-Type: application/json');
@@ -16,7 +16,12 @@ function esc($s) { return htmlspecialchars((string)$s, ENT_QUOTES, 'UTF-8'); }
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') reply(405, ['ok' => false, 'error' => 'Method not allowed']);
 
-$config = is_file(__DIR__ . '/config.php') ? require __DIR__ . '/config.php' : [];
+// Secret settings: prefer ma-config.php in the folder ABOVE public_html (never web-reachable,
+// never touched by Git deploy); fall back to api/config.php next to this file.
+$config = [];
+foreach ([dirname(__DIR__, 2) . '/ma-config.php', __DIR__ . '/config.php'] as $cfgFile) {
+  if (is_file($cfgFile)) { $config = require $cfgFile; break; }
+}
 $key  = $config['RESEND_API_KEY'] ?? getenv('RESEND_API_KEY');
 $to   = $config['CAREERS_TO_EMAIL'] ?? 'mastructures2019@gmail.com';
 $from = $config['RESEND_FROM'] ?? 'M.A Structures Careers <onboarding@resend.dev>';
