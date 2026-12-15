@@ -6,7 +6,7 @@ RewriteEngine On
 RewriteRule ^api/apply/?$ api/apply.php [L]
 
 # Never serve the secrets file directly.
-RewriteRule ^api/config\.php$ - [F,L]
+RewriteRule (^|/)(ma-)?config\.php$ - [F,L]
 
 # Single-page app: any path that isn't a real file or folder loads index.html,
 # so /careers, /about, /gallery, /contact work on refresh.

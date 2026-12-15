@@ -19,8 +19,8 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') reply(405, ['ok' => false, 'error' =>
 // Secret settings: prefer ma-config.php in the folder ABOVE public_html (never web-reachable,
 // never touched by Git deploy); fall back to api/config.php next to this file.
 $config = [];
-foreach ([dirname(__DIR__, 2) . '/ma-config.php', __DIR__ . '/config.php'] as $cfgFile) {
-  if (is_file($cfgFile)) { $config = require $cfgFile; break; }
+foreach ([dirname(__DIR__, 2) . '/ma-config.php', dirname(__DIR__, 3) . '/ma-config.php', dirname(__DIR__, 4) . '/ma-config.php', dirname(__DIR__) . '/ma-config.php', __DIR__ . '/config.php'] as $cfgFile) {
+  if (@is_file($cfgFile)) { $config = require $cfgFile; break; }
 }
 $key  = $config['RESEND_API_KEY'] ?? getenv('RESEND_API_KEY');
 $to   = $config['CAREERS_TO_EMAIL'] ?? 'mastructures2019@gmail.com';
